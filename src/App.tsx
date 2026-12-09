@@ -82,33 +82,71 @@ const links = [
 // Styles for the matrix background, the moving gradient name and the interest chips.
 // They live here so this file works on its own, without touching style.css.
 const ADDED_STYLES = `
-.ah-matrix { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .6; }
-.page > *:not(.ah-matrix) { position: relative; z-index: 1; }
-body { background: #040a06; color: #e6f5ea; }
-.ah-name { color: #e8fff0; }
-.ah-name .ah-grad { background-image: linear-gradient(90deg, #00ff6a, #a8ffc8, #17d65a, #e9ffd9, #00ff6a); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: ah-flow 10s linear infinite; }
+/* Complete styling for this page, written to survive old browsers too:
+   no CSS variables, no flex gap, no inset, no logical properties, no grid.
+   Everything the page uses is spelled out here, so a leftover rule in style.css
+   cannot repaint a block. */
+:root { --ds-page: #040a06; --ds-ink: #e6f5ea; --ds-ink-2: #8fae9c; --ds-hairline: #1e4d33; --ds-raised: #071009; --ds-accent: #00c853; }
+body { margin: 0; background: #040a06; color: #e6f5ea; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.page { position: relative; max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; background: transparent; }
+.page > * { position: relative; z-index: 1; }
+.page * { border-color: #1e4d33; }
+.page hr { border: 0; border-top: 1px solid #1e4d33; background: transparent; }
+.page section, .page .facts, .page .group { background-color: transparent; }
+.ah-matrix { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .6; }
+.ah-prompt { margin: 8px 0 0; font: 12px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .15em; text-transform: uppercase; color: #7f9c8b; }
+.ah-top { margin: -20px 0 0; text-align: right; }
+[dir="rtl"] .ah-top { text-align: left; }
+.ah-lang { display: inline-block; min-height: 44px; padding: 0 14px; border: 1px solid #1e4d33; background: #071009; color: #6dffa6; font: 13px/42px ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; cursor: pointer; border-radius: 0; -webkit-appearance: none; appearance: none; }
+.ah-name { margin: 40px 0 0; font-family: "Arial Black", "Arial Bold", Impact, sans-serif; font-weight: 900; font-size: 44px; line-height: .95; letter-spacing: .02em; color: #e8fff0; text-transform: uppercase; }
+.ah-name span { display: block; }
+@media (min-width: 400px) { .ah-name { font-size: 60px; } }
+@media (min-width: 560px) { .ah-name { font-size: 76px; } }
+@media (min-width: 680px) { .ah-name { font-size: 96px; } }
+.ah-name .ah-grad { color: #00ff6a; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .ah-name .ah-grad { background-image: linear-gradient(90deg, #00ff6a, #a8ffc8, #17d65a, #e9ffd9, #00ff6a); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: ah-flow 10s linear infinite; }
+}
 @keyframes ah-flow { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
-.ah-prompt { color: #7f9c8b; }
-.copy-button { min-height: 44px; padding: 0 14px; border: 1px solid #1e4d33; background: #071009; color: #6dffa6; font: 12px ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border-radius: 0; -webkit-appearance: none; appearance: none; }
-.copy-button:hover { border-color: #00ff6a; color: #9dffc4; }
-.ah-lang { min-height: 44px; padding: 0 14px; border: 1px solid #1e4d33; background: #071009; color: #6dffa6; font: 13px ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; cursor: pointer; border-radius: 0; -webkit-appearance: none; appearance: none; }
-.ah-tag { color: #9dbfa9; }
-.ah-arrow { display: inline-block; margin-inline-end: 6px; }
-[dir="rtl"] .ah-top { justify-content: flex-start; }
-.group h2 { color: #8fae9c; }
-.group p { color: #d6ead9; }
-.fact { border-inline-start-color: #1e4d33; }
-.fact strong { color: #8fae9c; }
-.fact span { color: #e6f5ea; }
-.ah-link { border-color: #1e4d33; background: #071009; color: #e6f5ea; }
-a.ah-link:hover { background: #0b1a10; border-color: #00ff6a; }
-.ah-text strong { color: #e6f5ea; }
-.ah-handle { color: #9dbfa9; }
-.ah-go { color: #6dffa6; }
-.closing { color: #8fae9c; }
-.ah-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
-.ah-chip { font: 12px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; border: 1px solid #1e4d33; background: #071009; color: #6dffa6; padding: 9px 11px; }
 @media (prefers-reduced-motion: reduce) { .ah-name .ah-grad { animation: none; } .ah-matrix { opacity: .3; } }
+.ah-tag { margin: 18px 0 0; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: #9dbfa9; }
+.ah-arrow { display: inline-block; margin-right: 6px; }
+[dir="rtl"] .ah-arrow { margin-right: 0; margin-left: 6px; }
+.group { margin-top: 30px; background: transparent; }
+.group h2 { margin: 0 0 10px; font: 12px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .15em; text-transform: uppercase; color: #8fae9c; }
+.group p { margin: 0 0 12px; font-size: 15px; line-height: 1.7; color: #d6ead9; }
+.ah-chips { display: block; margin: 14px 0 -8px; padding: 0; list-style: none; }
+.ah-chip { display: inline-block; margin: 0 8px 8px 0; padding: 9px 11px; border: 1px solid #1e4d33; background: #071009; color: #6dffa6; font: 12px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
+[dir="rtl"] .ah-chip { margin: 0 0 8px 8px; }
+/* Quick facts: dark cards with a green edge, all values spelled out so no older
+   rule can repaint them. */
+.facts { display: block; margin: 0; }
+.facts:after { content: ""; display: table; clear: both; }
+.fact { float: left; width: 49%; box-sizing: border-box; margin: 0 2% 10px 0; padding: 12px 14px; border: 1px solid #1e4d33; border-left: 3px solid #00c853; background: #071009; color: #e6f5ea; box-shadow: none; box-shadow: inset 0 0 12px rgba(0, 255, 106, 0.05); }
+.fact:nth-child(2n) { margin-right: 0; }
+.fact strong { display: block; margin: 0 0 6px; font: 11px/1.4 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; color: #8fae9c; }
+.fact span { color: #e6f5ea; font-size: 14px; line-height: 1.4; }
+[dir="rtl"] .fact { float: right; margin: 0 0 10px 2%; border-left: 1px solid #1e4d33; border-right: 3px solid #00c853; }
+[dir="rtl"] .fact:nth-child(2n) { margin-left: 0; }
+@media (max-width: 380px) { .fact { float: none; width: 100%; margin-right: 0; } [dir="rtl"] .fact { margin-left: 0; } }
+.ah-links { display: block; }
+.ah-link { display: block; box-sizing: border-box; margin: 0 0 12px; padding: 14px; border: 1px solid #1e4d33; background: #071009; color: #e6f5ea; text-decoration: none; opacity: 1; filter: none; }
+.ah-link:after { content: ""; display: table; clear: both; }
+a.ah-link:hover { border-color: #00ff6a; background: #0b1a10; }
+.ah-icon { float: left; width: 44px; height: 44px; margin: 0 14px 0 0; border-radius: 4px; color: #fff; opacity: 1; filter: none; }
+.ah-icon svg { display: block; width: 24px; height: 24px; margin: 10px auto 0; }
+.ah-text { display: block; overflow: hidden; }
+.ah-text strong { display: block; color: #e6f5ea; text-transform: uppercase; letter-spacing: .1em; font-size: 13px; }
+.ah-handle { display: block; color: #9dbfa9; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; word-wrap: break-word; }
+.ah-go { float: right; height: 44px; margin-left: 12px; color: #6dffa6; font: 12px/44px ui-monospace, Menlo, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
+.ah-go:before { content: "[ "; }
+.ah-go:after { content: " ]"; }
+.copy-button { float: right; height: 44px; margin-left: 12px; padding: 0 14px; border: 1px solid #1e4d33; background: #071009; color: #6dffa6; font: 12px/42px ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border-radius: 0; -webkit-appearance: none; appearance: none; }
+.copy-button:hover { border-color: #00ff6a; color: #9dffc4; }
+[dir="rtl"] .ah-icon { float: right; margin: 0 0 0 14px; }
+[dir="rtl"] .ah-go, [dir="rtl"] .copy-button { float: left; margin-left: 0; margin-right: 12px; }
+.closing { margin: 32px 0 0; font-size: 13px; line-height: 1.7; color: #8fae9c; }
+@media (max-width: 400px) { .ah-go { display: none; } }
 `;
 
 function MatrixRain() {
@@ -283,6 +321,9 @@ export default function App() {
                         const content = (
                             <>
                                 <span className="ah-icon" style={{ background: link.color }}><Icon id={link.id} /></span>
+                                {link.href
+                                    ? <span className="ah-go">{t.open}</span>
+                                    : <button type="button" className="copy-button" onClick={() => copyText(link.handle)}>{t.copy}</button>}
                                 <span className="ah-text">
                                     <strong>{link.name}</strong>
                                     <span dir="ltr" className="ah-handle">{link.handle}</span>
@@ -290,14 +331,9 @@ export default function App() {
                             </>
                         );
                         return link.href ? (
-                            <a key={link.id} className="ah-link" href={link.href} target="_blank" rel="noopener noreferrer">
-                                {content}<span className="ah-go">{t.open}</span>
-                            </a>
+                            <a key={link.id} className="ah-link" href={link.href} target="_blank" rel="noopener noreferrer">{content}</a>
                         ) : (
-                            <div key={link.id} className="ah-link">
-                                {content}
-                                <button className="copy-button" onClick={() => copyText(link.handle)}>{t.copy}</button>
-                            </div>
+                            <div key={link.id} className="ah-link">{content}</div>
                         );
                     })}
                 </div>
