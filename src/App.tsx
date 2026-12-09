@@ -12,7 +12,7 @@ const ICON_PATHS: Record<string, string> = {
 
 function Icon({ id }: { id: string }) {
     return (
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false" style={{ position: 'absolute', top: '50%', left: '50%', margin: '-12px 0 0 -12px', width: '24px', height: '24px', display: 'block' }}>
             <path d={ICON_PATHS[id]} />
         </svg>
     );
@@ -91,7 +91,9 @@ body { margin: 0; background: #040a06; color: #e6f5ea; font-family: system-ui, -
 .page { position: relative; max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; background: transparent; }
 .page > * { position: relative; z-index: 1; }
 .page * { border-color: #1e4d33; }
-.page hr { border: 0; border-top: 1px solid #1e4d33; background: transparent; }
+.page hr { border: 0; border-top: 1px solid #2ecc71; background: transparent; }
+.page section, .page .group { border-top-color: #2ecc71; }
+.page section + section, .page .group + .group { border-top-color: #2ecc71; }
 .page section, .page .facts, .page .group { background-color: transparent; }
 .ah-matrix { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .6; }
 .ah-prompt { margin: 8px 0 0; font: 12px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .15em; text-transform: uppercase; color: #7f9c8b; }
@@ -320,7 +322,7 @@ export default function App() {
                     {links.map((link) => {
                         const content = (
                             <>
-                                <span className="ah-icon" style={{ background: link.color }}><Icon id={link.id} /></span>
+                                <span className="ah-icon" style={{ background: link.color, position: 'relative', display: 'block', padding: 0, lineHeight: 0 }}><Icon id={link.id} /></span>
                                 {link.href
                                     ? <span className="ah-go">{t.open}</span>
                                     : <button type="button" className="copy-button" onClick={() => copyText(link.handle)}>{t.copy}</button>}
