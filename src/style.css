@@ -1,41 +1,13 @@
- :root {
-  --ink: #efe9ff;
-  --muted: #9a93b8;
-  --line: #261d40;
-  --panel: #0e0a1c;
+/* Cleaned version: all page layout and colors live in src/App.tsx.
+   This file keeps only the base reset plus the green section divider. */
+:root {
+  --ink: #e6f5ea;
+  --muted: #8fae9c;
+  --line: #2ecc71;
+  --panel: #071009;
+  --accent: #00c853;
 }
 * { box-sizing: border-box; }
 html, body, #root { margin: 0; min-height: 100%; }
-body { background: #07050d; color: var(--ink); }
-.page {
-  width: min(100% - 32px, 900px);
-  margin: 0 auto;
-  padding: 28px 0 42px;
-  font-family: Arial, system-ui, sans-serif;
-}
-.ah-prompt { font: 12px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
-.ah-top { display: flex; justify-content: flex-end; margin-top: -20px; }
-.ah-lang, .copy-button { min-height: 44px; padding: 0 14px; border: 1px solid #3a2a66; background: #0f0a1d; color: #b79cff; font: 13px ui-monospace, Menlo, Consolas, monospace; cursor: pointer; }
-.ah-name { margin: 40px 0 0; display: flex; flex-direction: column; font: 800 clamp(44px, 14vw, 96px)/.95 "Arial Black", Impact, system-ui, sans-serif; letter-spacing: .02em; color: #f3eeff; text-transform: uppercase; }
-.ah-grad { background: linear-gradient(90deg, #b45be0, #ec7fa0 55%, #ffc23d); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.ah-tag { margin: 18px 0 0; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; color: #a79fcb; }
-.ah-meta { margin: 6px 0 30px; font: 13px ui-monospace, Menlo, monospace; letter-spacing: .1em; color: #ffc23d; }
-.group { margin: 28px 0; }
-.group h2 { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); color: #b79cff; font: 600 14px ui-monospace, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; }
-.group p { color: #d7d0e9; line-height: 1.8; margin: 0; }
-.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.fact { display: flex; flex-direction: column; gap: 6px; padding: 14px; background: #120d22; border: 1px solid var(--line); min-width: 0; }
-.fact strong { color: #a79fcb; font: 12px ui-monospace, Menlo, monospace; }
-.fact span { overflow-wrap: anywhere; }
-.ah-links { display: grid; gap: 12px; grid-template-columns: 1fr; }
-.ah-link { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid #2d2150; background: var(--panel); color: var(--ink); text-decoration: none; min-height: 72px; }
-a.ah-link:hover { background: #17102e; border-color: #7b4ee0; }
-.ah-icon { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: #fff; flex: none; border-radius: 4px; font-size: 25px; font-weight: bold; }
-.ah-text { display: flex; flex-direction: column; min-width: 0; flex: 1; gap: 4px; }
-.ah-text strong { text-transform: uppercase; letter-spacing: .1em; font-size: 13px; }
-.ah-handle { color: #a79fcb; overflow-wrap: anywhere; text-align: start; font: 13px ui-monospace, Menlo, monospace; }
-.ah-go { color: #b79cff; font: 12px ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
-.copy-button { min-height: 36px; }
-.closing { color: var(--muted); font: 12px/1.7 ui-monospace, Menlo, monospace; margin-top: 30px; }
-@media (min-width: 650px) { .ah-links { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 430px) { .facts { grid-template-columns: 1fr; } .ah-link { gap: 10px; padding: 10px; } .ah-go { display: none; } }
+body { background: #040a06; color: var(--ink); font-family: Arial, system-ui, sans-serif; }
+.group h2 { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
