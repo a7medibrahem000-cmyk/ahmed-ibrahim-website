@@ -249,6 +249,13 @@ export default function App() {
     const t = T[lang];
     const rtl = lang === 'ar';
 
+    useEffect(() => {
+        const root = document.documentElement;
+        root.lang = rtl ? 'ar' : 'en';
+        root.dir = rtl ? 'rtl' : 'ltr';
+        document.title = rtl ? 'أحمد إبراهيم — طالب ومبرمج' : 'Ahmed Ibrahim — Student, coder and content creator';
+    }, [rtl]);
+
     async function copyText(value: string) {
         try {
             await navigator.clipboard.writeText(value);
