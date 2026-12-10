@@ -1,0 +1,13 @@
+{
+  "name": "Ahmed Ibrahim",
+  "short_name": "Ahmed",
+  "description": "Ahmed Ibrahim - student, coder and content creator from Egypt.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#040a06",
+  "theme_color": "#040a06",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
